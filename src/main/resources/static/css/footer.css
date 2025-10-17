@@ -1,0 +1,71 @@
+/* 📄 Общая структура */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f4f2ed;
+    font-family: 'Segoe UI', sans-serif;
+    color: #2c2c2c;
+}
+
+/* 📦 Контент */
+.content {
+    flex: 1;
+}
+
+/* 📘 Футер */
+.footer {
+    width: 100%;
+    text-align: center;
+    margin-top: auto;
+    background-color: #e9e4d8;
+    border-top: 2px solid #bfae8f;
+    padding: 1rem 2rem;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 64px;
+    box-shadow: 0 -2px 6px rgba(80, 60, 40, 0.05);
+}
+
+/* 📝 Текст футера */
+.footer p {
+    text-align: center;
+    margin: 5px 0;
+    color: #3c3c3c;
+}
+
+/* 🔗 Ссылки */
+.footer a {
+    text-align: center;
+    text-decoration: none;
+    color: #5a4a3f;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: #7c6a58;
+    text-decoration: underline;
+}
+.footer-text {
+    color: #3c3c3c;
+    font-size: 16px;
+    text-align: center;
+    margin: 5px 0;
+}
+
+.footer-link {
+    color: #5a4a3f;
+    text-align: center;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #7c6a58;
+    text-decoration: underline;
+}

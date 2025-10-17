@@ -1,0 +1,37 @@
+.profile-container {
+    background-color: #fdfcf9;
+    border: 1px solid #e0dcd2;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.profile-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #4b3f2f;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.profile-field {
+    margin-bottom: 1rem;
+}
+
+.profile-label {
+    font-weight: 500;
+    color: #3c3c3c;
+    margin-bottom: 0.3rem;
+    display: block;
+}
+
+.profile-value {
+    font-size: 1rem;
+    color: #6c757d;
+    background-color: #f4f2ed;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid #d8d2c4;
+}

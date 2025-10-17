@@ -1,0 +1,127 @@
+/* 📖 Общий фон и текст */
+body {
+    background-color: #f4f2ed;
+    font-family: 'Segoe UI', sans-serif;
+    color: #2c2c2c;
+}
+
+/* 🖼️ Карусель */
+.carousel-inner img {
+    max-width: 1300px;
+    height: 460px;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(80, 60, 40, 0.15);
+    margin: auto;
+    transition: transform 0.3s ease;
+}
+
+.carousel-inner img:hover {
+    transform: scale(1.02);
+}
+
+/* 🎴 Карточки книг */
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    border-radius: 12px;
+    background-color: #fdfcf9;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #e0dcd2;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* 🖼️ Обложка книги */
+.card-img-top {
+    border-radius: 10px 10px 0 0;
+    object-fit: cover;
+    height: 220px;
+    width: 100%;
+}
+
+/* 📦 Контейнер текста */
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1rem;
+}
+
+/* 📚 Заголовок книги */
+.card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #343a40;
+    margin-bottom: 0.5rem;
+}
+
+/* 📘 Описание книги */
+.card-text {
+    font-size: 0.95rem;
+    color: #6c757d;
+    line-height: 1.4;
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+
+    max-height: calc(1.4em * 4.5); /* ≈ 4.5 строки */
+}
+
+/* 📎 Кнопка внутри карточки */
+.card-body .btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* 🔗 Ссылка на карточку */
+.card a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* 🧱 Родительская колонка */
+.row .col {
+    display: flex;
+}
+
+/* 📐 Сетка карточек */
+.row-cols-1 .col,
+.row-cols-sm-2 .col,
+.row-cols-md-4 .col {
+    display: flex;
+}
+
+/* 🧭 Адаптивные отступы */
+.container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* 🎃 Баннер текст */
+.banner-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: #4b3f2f;
+    text-align: center;
+    margin-bottom: 2rem;
+    animation: fadeIn 1.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

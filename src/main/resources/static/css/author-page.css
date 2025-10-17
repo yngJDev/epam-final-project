@@ -1,0 +1,56 @@
+/* Фото автора */
+.img-fluid.rounded {
+    max-height: 300px;
+    object-fit: cover;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Ім'я автора */
+h2 {
+    font-weight: 600;
+    color: #212529;
+}
+
+/* Біографія */
+p {
+    font-size: 1rem;
+    color: #495057;
+}
+
+/* Заголовок секції книг */
+h4 {
+    margin-top: 2rem;
+    font-weight: 500;
+    color: #343a40;
+}
+
+/* Карточки книг */
+.card {
+    border: none;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.07);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card-img-top {
+    object-fit: cover;
+    height: 220px;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.card-text {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.btn-outline-primary {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+}

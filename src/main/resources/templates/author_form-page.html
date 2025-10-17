@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{author.form.title}">Author Form</title>
+    <link rel="stylesheet" href="/css/forms_page.css">
+</head>
+<body>
+<div class="container">
+    <h2 th:text="#{author.form.title}">Author Form</h2>
+    <form th:action="@{/admin/authors/save}" th:object="${author}" method="post">
+
+        <label th:text="#{author.form.id}">ID</label>
+        <input type="text" th:field="*{id}" />
+
+        <label th:text="#{author.form.name}">Name</label>
+        <input type="text" th:field="*{name}" />
+
+        <label th:text="#{author.form.bio}">Biography</label>
+        <input type="text" th:field="*{bio}" />
+
+        <label th:text="#{author.form.photoPath}">Photo Path</label>
+        <input type="text" th:field="*{photoPath}" />
+
+        <button type="submit" th:text="#{author.form.save}">Save</button>
+    </form>
+</div>
+</body>
+</html>

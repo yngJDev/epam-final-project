@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{admin.title}">Адмін-панель</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin-page.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center" th:text="#{admin.title}">Адмін-панель</h2>
+
+    <div class="text-end mb-3">
+        <a href="?lang=uk" class="btn btn-outline-secondary btn-sm">Українська</a>
+        <a href="?lang=en" class="btn btn-outline-secondary btn-sm">English</a>
+    </div>
+
+    <!-- Users -->
+    <section class="mb-5">
+        <h4 th:text="#{admin.users}">Користувачі</h4>
+        <a href="/admin/users/create" class="btn btn-success mb-2" th:text="#{admin.addUser}">+ Додати користувача</a>
+        <table class="table table-bordered table-sm">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th th:text="#{admin.name}">Ім’я</th>
+                <th th:text="#{admin.surname}">Фамілія</th>
+                <th th:text="#{admin.email}">Email</th>
+                <th th:text="#{admin.role}">Роль</th>
+                <th th:text="#{admin.actions}">Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}">1</td>
+                <td th:text="${user.fullName.firstName}">Ім’я</td>
+                <td th:text="${user.fullName.lastName}">Фамілія</td>
+                <td th:text="${user.email}">email@example.com</td>
+                <td th:text="${user.role}">ADMIN</td>
+                <td>
+                    <a th:href="@{/admin/users/edit/{id}(id=${user.id})}" class="btn btn-sm btn-primary" th:text="#{admin.edit}">Редагувати</a>
+                    <a th:href="@{/admin/users/delete/{id}(id=${user.id})}" class="btn btn-sm btn-danger" th:text="#{admin.delete}">Видалити</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Authors -->
+    <section class="mb-5">
+        <h4 th:text="#{admin.authors}">Автори</h4>
+        <a href="/admin/authors/create" class="btn btn-success mb-2" th:text="#{admin.addAuthor}">+ Додати автора</a>
+        <table class="table table-bordered table-sm">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th th:text="#{admin.name}">Ім’я</th>
+                <th th:text="#{admin.photo}">Фото</th>
+                <th th:text="#{admin.actions}">Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="author : ${authors}">
+                <td th:text="${author.id}">1</td>
+                <td th:text="${author.name}">Автор</td>
+                <td><img th:src="@{${author.photoPath}}" class="img-thumbnail" style="max-height: 50px;"></td>
+                <td>
+                    <a th:href="@{/admin/authors/edit/{id}(id=${author.id})}" class="btn btn-sm btn-primary" th:text="#{admin.edit}">Редагувати</a>
+                    <a th:href="@{/admin/authors/delete/{id}(id=${author.id})}" class="btn btn-sm btn-danger" th:text="#{admin.delete}">Видалити</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Books -->
+    <section class="mb-5">
+        <h4 th:text="#{admin.books}">Книги</h4>
+        <a href="/admin/books/create" class="btn btn-success mb-2" th:text="#{admin.addBook}">+ Додати книгу</a>
+        <table class="table table-bordered table-sm">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th th:text="#{admin.book}">Назва</th>
+                <th th:text="#{admin.authors}">Автор</th>
+                <th th:text="#{admin.price}">Ціна</th>
+                <th th:text="#{admin.actions}">Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="book : ${books}">
+                <td th:text="${book.id}">1</td>
+                <td th:text="${book.name}">Назва</td>
+                <td th:text="${book.author.name}">Автор</td>
+                <td th:text="${book.price}">₴200</td>
+                <td>
+                    <a th:href="@{/admin/books/edit/{id}(id=${book.id})}" class="btn btn-sm btn-primary" th:text="#{admin.edit}">Редагувати</a>
+                    <a th:href="@{/admin/books/delete/{id}(id=${book.id})}" class="btn btn-sm btn-danger" th:text="#{admin.delete}">Видалити</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Orders -->
+    <section class="mb-5">
+        <h4 th:text="#{admin.orders}">Замовлення</h4>
+        <a href="/admin/orders/create" class="btn btn-success mb-2" th:text="#{admin.addOrder}">+ Створити замовлення</a>
+        <table class="table table-bordered table-sm">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th th:text="#{admin.users}">Користувач</th>
+                <th th:text="#{admin.date}">Дата</th>
+                <th th:text="#{admin.price}">Сума</th>
+                <th th:text="#{admin.status}">Статус</th>
+                <th th:text="#{admin.actions}">Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.id}">1</td>
+                <td th:text="${order.user.id}">Ім’я</td>
+                <td th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy')}">12.10.2025</td>
+                <td th:text="${order.price}">₴500</td>
+                <td th:text="${order.status}">Виконано</td>
+                <td>
+                    <a th:href="@{/admin/orders/edit/{id}(id=${order.id})}" class="btn btn-sm btn-primary" th:text="#{admin.edit}">Редагувати</a>
+                    <a th:href="@{/admin/orders/delete/{id}(id=${order.id})}" class="btn btn-sm btn-danger" th:text="#{admin.delete}">Видалити</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Book Items -->
+    <section class="mb-5">
+        <h4 th:text="#{admin.bookItems}">Позиції книг</h4>
+        <a href="/admin/book-items/create" class="btn btn-success mb-2" th:text="#{admin.addItem}">+ Додати позицію</a>
+        <table class="table table-bordered table-sm">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th th:text="#{admin.book}">Книга</th>
+                <th th:text="#{admin.order}">Замовлення</th>
+                <th th:text="#{admin.quantity}">Кількість</th>
+                <th th:text="#{admin.actions}">Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${bookItems}">
+                <td th:text="${item.id}">1</td>
+                <td th:text="${item.bookName}">Назва книги</td>
+                <td th:text="${item.orderId}">ID замовлення</td>
+                <td th:text="${item.quantity}">2</td>
+                <td>
+                    <a th:href="@{/admin/book-items/edit/{id}(id=${item.id})}" class="btn btn-sm btn-primary" th:text="#{admin.edit}">Редагувати</a>
+                    <a th:href="@{/admin/book-items/delete/{id}(id=${item.id})}" class="btn btn-sm btn-danger" th:text="#{admin.delete}">Видалити</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

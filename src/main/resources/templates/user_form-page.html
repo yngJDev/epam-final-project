@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{user.form.title}">User Form</title>
+    <link rel="stylesheet" href="/css/forms_page.css">
+</head>
+<body>
+<div class="container">
+    <h2 th:text="#{user.form.heading}">User Form</h2>
+    <form th:action="${user.id} != null ? @{/admin/users/update} : @{/admin/users/save}" th:object="${user}" method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <label th:text="#{user.form.email}">Email</label>
+        <input type="text" th:field="*{email}" />
+
+        <label th:text="#{user.form.firstName}">First Name</label>
+        <input type="text" th:field="*{firstName}" />
+
+        <label th:text="#{user.form.lastName}">Last Name</label>
+        <input type="text" th:field="*{lastName}" />
+
+        <label th:text="#{user.form.phone}">Phone Number</label>
+        <input type="text" th:field="*{number}" />
+
+        <label th:text="#{user.form.birthDate}">Birth Date</label>
+        <input type="date" th:field="*{birthDay}" />
+
+        <label th:text="#{user.form.balance}">Balance</label>
+        <input type="number" step="0.01" th:field="*{balance}" />
+
+        <label th:text="#{user.form.role}">Role</label>
+        <select th:field="*{role}">
+            <option value="CUSTOMER" th:text="#{user.role.customer}">Customer</option>
+            <option value="EMPLOYEE" th:text="#{user.role.employee}">Manager</option>
+            <option value="ADMIN" th:text="#{user.role.admin}">Admin</option>
+        </select>
+
+        <button type="submit" th:text="#{user.form.save}">Save</button>
+    </form>
+</div>
+</body>
+</html>

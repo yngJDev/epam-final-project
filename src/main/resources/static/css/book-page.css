@@ -1,0 +1,114 @@
+/* 📖 Общий фон и текст */
+body {
+    background-color: #f4f2ed;
+    font-family: 'Segoe UI', sans-serif;
+    color: #2c2c2c;
+}
+
+/* 📘 Обложка книги */
+.img-fluid.rounded {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(80, 60, 40, 0.15);
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+}
+
+/* 📚 Заголовок книги */
+h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #4b3f2f;
+    margin-bottom: 1rem;
+}
+
+/* 📝 Метаданные книги */
+.container p {
+    font-size: 1rem;
+    color: #3c3c3c;
+    margin-bottom: 0.5rem;
+}
+
+.container span {
+    font-weight: 500;
+}
+
+/* 💬 Описание */
+.col-md-8 p:last-of-type {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #6c757d;
+}
+
+
+/* 🛒 Кнопка покупки */
+.btn-primary {
+    background-color: #5a4a3f;
+    border-color: #5a4a3f;
+    font-weight: 500;
+    padding: 0.5rem 1.2rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #7c6a58;
+    border-color: #7c6a58;
+}
+
+/* 🎴 Рекомендованные карточки */
+.row .col {
+    display: flex;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    border-radius: 12px;
+    background-color: #fdfcf9;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #e0dcd2;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1rem;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #343a40;
+    margin-bottom: 0.5rem;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    color: #6c757d;
+    line-height: 1.4;
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 🧭 Адаптивные отступы */
+.container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}

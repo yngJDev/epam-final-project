@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<link rel="stylesheet" href="/css/forms_page.css">
+<div class="container">
+    <h2 th:text="#{book.form.title}">Book Form</h2>
+    <form th:action="@{/admin/books/save}" th:object="${book}" method="post">
+
+        <label th:text="#{book.form.name}">Name</label>
+        <input type="text" th:field="*{name}" />
+
+        <label th:text="#{book.form.genre}">Genre</label>
+        <input type="text" th:field="*{genre}" />
+
+        <label th:text="#{book.form.price}">Price</label>
+        <input type="number" th:field="*{price}" step="0.01" />
+
+        <label th:text="#{book.form.author}">Author</label>
+        <select th:field="*{author}">
+            <option th:each="a : ${authors}" th:value="${a.id}" th:text="${a.name}"></option>
+        </select>
+
+        <button type="submit" th:text="#{book.form.save}">Save</button>
+    </form>
+</div>
+</body>
+</html>

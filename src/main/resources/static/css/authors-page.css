@@ -1,0 +1,49 @@
+/* Заголовок сторінки */
+h2 {
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 1.5rem;
+}
+
+/* Карточки авторів */
+.card {
+    border: none;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Фото автора */
+.card-img-top {
+    object-fit: cover;
+    height: 250px;
+}
+
+/* Текст в карточці */
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    color: #6c757d;
+}
+
+/* Кнопка */
+.btn-outline-primary {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+    align-self: flex-start;
+}
+
+/* Адаптивність */
+@media (max-width: 576px) {
+    .card-img-top {
+        height: 200px;
+    }
+}

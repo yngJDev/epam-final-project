@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{order.form.title}">Order Form</title>
+    <link rel="stylesheet" href="/css/forms_page.css">
+</head>
+<body>
+<div class="container">
+    <h2 th:text="#{order.form.title}">Order Form</h2>
+    <form th:action="@{/admin/orders/save}" th:object="${order}" method="post">
+
+        <label th:text="#{order.form.user}">User</label>
+        <input type="hidden" th:field="*{id}" />
+        <select th:field="*{userId}">
+            <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.email}"></option>
+        </select>
+
+        <label th:text="#{order.form.status}">Status</label>
+        <select th:field="*{status}">
+            <option value="NEW" th:text="#{order.status.new}">New</option>
+            <option value="CONFIRMED" th:text="#{order.status.confirmed}">Confirmed</option>
+            <option value="CANCELLED" th:text="#{order.status.cancelled}">Cancelled</option>
+        </select>
+
+        <label th:text="#{order.form.date}">Order Date</label>
+        <input type="datetime-local" th:field="*{orderDate}" />
+
+        <label th:text="#{order.form.price}">Price</label>
+        <input type="number" th:field="*{price}" step="0.01" />
+
+        <button type="submit" th:text="#{order.form.save}">Save</button>
+    </form>
+</div>
+</body>
+</html>
